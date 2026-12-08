@@ -5,33 +5,6 @@
   const mobileMenu = document.querySelector('#mobile-menu');
   const sections = [...document.querySelectorAll('main section[id]')];
   const navLinks = [...document.querySelectorAll('.desktop-nav .nav-link')];
-  const heroVideo = document.querySelector('.hero-video');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  let videoInView = !('IntersectionObserver' in window);
-  const updateHeroVideo = () => {
-    if (!heroVideo) return;
-    if (reducedMotion.matches || document.hidden || !videoInView) {
-      heroVideo.pause();
-      return;
-    }
-    heroVideo.play().catch(() => {});
-  };
-
-  if (heroVideo) {
-    if ('IntersectionObserver' in window) {
-      videoInView = false;
-      const videoObserver = new IntersectionObserver(([entry]) => {
-        videoInView = entry.isIntersecting;
-        updateHeroVideo();
-      }, { threshold: 0.1 });
-      videoObserver.observe(heroVideo);
-    }
-    document.addEventListener('visibilitychange', updateHeroVideo);
-    reducedMotion.addEventListener?.('change', updateHeroVideo);
-    updateHeroVideo();
-  }
-
   const setTheme = (theme) => {
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
@@ -122,3 +95,4 @@
   const asideYear = document.querySelector('#aside-year');
   if (asideYear) asideYear.textContent = `NEPAL · ${new Date().getFullYear()} — ∞`;
 })();
+
