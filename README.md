@@ -12,5 +12,4 @@ Open `index.html` in a browser, or serve this folder with any static file server
 - Adjust colors, type, and responsive layouts in `styles.css`.
 - Theme switching, project filters, mobile navigation, and scroll behavior live in `script.js`.
 
-Project cards link to their repositories on GitHub. The visual previews are drawn with CSS, so the page does not need to download project images.
-
+Project cards link to their repositories on GitHub. The visual previews are drawn with CSS. The hero uses a muted ESP32 loop from `esp32-seamless-loop.mp4`.

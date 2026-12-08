@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f7f5;
+  --surface: #fbfdfb;
+  --surface-2: #e9f0ed;
+  --ink: #213238;
+  --muted: #67797d;
+  --faint: #91a1a0;
+  --line: #dfe8e4;
+  --accent: #2f8580;
+  --accent-dark: #1f6b66;
+  --green: #4f9d7d;
+  --nav-bg: rgba(243, 247, 245, 0.88);
+  --shadow: 0 18px 45px rgba(28, 54, 50, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151d20;
+  --surface: #1e292d;
+  --surface-2: #263438;
+  --ink: #ecf3ef;
+  --muted: #a1b0ad;
+  --faint: #748581;
+  --line: #354340;
+  --accent: #69c6ba;
+  --accent-dark: #8dd6c9;
+  --green: #76c49b;
+  --nav-bg: rgba(21, 29, 32, 0.86);
+}
+
+.hero-visual {
+  isolation: isolate;
+}
+
+.hero-video-wrap {
+  position: absolute;
+  z-index: 0;
+  inset: 23px -20px 19px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dce9e4, #c9dad4);
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 28%, rgba(0, 0, 0, 0.72) 64%, transparent 96%);
+  mask-image: radial-gradient(ellipse at center, #000 28%, rgba(0, 0, 0, 0.72) 64%, transparent 96%);
+}
+
+.hero-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.72) contrast(0.94) brightness(0.88);
+}
+
+.hero-visual::before {
+  z-index: 1;
+}
+
+.hero-visual .visual-orbit,
+.hero-visual .visual-cross {
+  z-index: 2;
+}
+
+.hero-code-window {
+  z-index: 3;
+}
+
+.hero-visual .floating-chip {
+  z-index: 4;
+}
+
+.chip-spark span {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8px;
+}
+
+.aside-sun {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.art-emotion {
+  background: #e5edef;
+}
+
+.emotion-heading {
+  color: #40565e;
+}
+
+.emotion-heading span {
+  color: #43858a;
+}
+
+.emotion-card {
+  border-color: rgba(62, 111, 117, 0.16);
+  background: rgba(249, 253, 252, 0.88);
+  box-shadow: 0 12px 28px rgba(47, 84, 88, 0.1);
+}
+
+.emotion-orb {
+  background: radial-gradient(circle at 35% 32%, #b7dcda, #68aeb0 62%, #397d85);
+  box-shadow: 0 5px 15px rgba(53, 119, 125, 0.22);
+}
+
+.emotion-orb i,
+.emotion-orb b,
+.emotion-orb span {
+  border-color: #315d62;
+}
+
+.emotion-orb i,
+.emotion-orb b {
+  background: #315d62;
+}
+
+.emotion-result > span,
+.emotion-result small {
+  color: #728d90;
+}
+
+.emotion-result strong {
+  color: #36565b;
+}
+
+.emotion-bars i {
+  background: #8ec3c1;
+}
+
+.emotion-bars i:nth-child(3) {
+  background: #4c979a;
+}
+
+@media (max-width: 650px) {
+  .hero-video-wrap {
+    inset: 26px 0 12px;
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-wrap {
+    display: none;
+  }
+}
